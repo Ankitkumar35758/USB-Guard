@@ -1,0 +1,9 @@
+# Python cache
+**/__pycache__/
+*.pyc
+
+# SQLite database
+database/usb_guard.db
+
+# VS Code
+.vscode/
