@@ -64,6 +64,36 @@ def save_usb_event(timestamp, device_name, serial_number, action, risk):
     conn.close()
 
 
+def get_statistics():
+
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT COUNT(*) FROM usb_logs")
+    total = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(*) FROM usb_logs WHERE risk='LOW'")
+    low = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(*) FROM usb_logs WHERE risk='HIGH'")
+    high = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(*) FROM usb_logs WHERE risk='Unknown'")
+    unknown = cursor.fetchone()[0]
+
+    conn.close()
+
+    print("Statistics:")
+    print(total, low, high, unknown)
+
+    return {
+        "total": total,
+        "low": low,
+        "high": high,
+        "unknown": unknown
+    }
+
+
 if __name__ == "__main__":
     create_database()
     print("Database ready!")

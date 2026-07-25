@@ -1,9 +1,10 @@
 # Python cache
-**/__pycache__/
-*.pyc
+__pycache__/
+*.py[cod]
 
-# SQLite database
-database/usb_guard.db
+*.db
+*.csv
+*.pdf
 
-# VS Code
 .vscode/
+logs/

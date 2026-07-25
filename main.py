@@ -2,6 +2,9 @@ from core.database_manager import DatabaseManager
 from core.usb_monitor import USBMonitor
 from core.risk_engine import RiskEngine
 
+from tkinter import messagebox
+import tkinter as tk
+
 from datetime import datetime
 import time
 
@@ -12,6 +15,8 @@ db.create_database()
 usb = USBMonitor()
 risk_engine = RiskEngine()
 
+root = tk.Tk()
+root.withdraw()   # Hide the main window
 print("=" * 50)
 print("USB Guard Started")
 print("Waiting for USB events...")
@@ -25,6 +30,15 @@ while True:
     for device in new_devices:
 
         risk = risk_engine.calculate_risk(device["serial"])
+
+        if risk == "HIGH":
+         messagebox.showwarning(
+        "USB Guard Alert",
+        f"⚠ HIGH RISK USB DETECTED!\n\n"
+        f"Device : {device['name']}\n"
+        f"Serial : {device['serial']}\n"
+        f"Risk   : {risk}"
+        )
 
         print("\n" + "=" * 50)
         print("USB CONNECTED")
